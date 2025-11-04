@@ -1,16 +1,18 @@
 import React from "react";
 import { StyleSheet, ScrollView, View, Text } from "react-native";
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
-import { RootStackParamList } from "../_layout";
 
-type Props = NativeStackScreenProps<RootStackParamList, "PostDetail">;
+// loosened typing to avoid coupling to RootLayout types
+type Props = NativeStackScreenProps<any, "PostDetail">;
 
 export default function PostDetailScreen({ route }: Props) {
-  const { title, content } = route.params;
+  const { title, content } = (route.params as any) || {};
 
   return (
     <View style={styles.container}>
-      {/* Replace this with your code for the details of an item, use properties ! */}
+      <Text>Détails Posts</Text>
+      <Text>Item ID: {JSON.stringify(title)}</Text>
+      <Text>Item Content : {JSON.stringify(content)}</Text>
     </View>
   );
 }
