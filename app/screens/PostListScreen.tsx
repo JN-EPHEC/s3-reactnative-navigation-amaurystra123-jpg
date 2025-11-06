@@ -1,9 +1,9 @@
 import React from "react";
 import { StyleSheet, Pressable, FlatList, Text, View } from "react-native";
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
-import { RootStackParamList } from "../_layout";
 
-type Props = NativeStackScreenProps<RootStackParamList, "PostList">;
+// loosened typing to avoid coupling to RootLayout types
+type Props = NativeStackScreenProps<any, "PostList">;
 
 const POSTS = [
   {
@@ -36,14 +36,22 @@ export default function PostListScreen({ navigation }: Props) {
   function renderItem({ item }: { item: (typeof POSTS)[number] }) {
     return (
       <>
-        {/* Replace this with your code here for each item to render (Use Pressable Component) */}
+        <Pressable style={styles.itemPressed}
+          onPress={() => navigation.navigate('PostDetail', { postId: item.id, title: item.title, content: item.content })}
+        ><Text>More Detail</Text>      
+        </Pressable>
       </>
     );
   }
 
   return (
     <View style={styles.container}>
-      {/* Replace this with your code to render the list of items */}
+      <Text>List of Posts</Text>
+      <FlatList
+      data ={POSTS}
+      renderItem={renderItem}
+      keyExtractor={item=>item.id}
+      />
     </View>
   );
 }

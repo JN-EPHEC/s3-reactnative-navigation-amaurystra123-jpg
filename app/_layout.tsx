@@ -1,16 +1,41 @@
 import "react-native-reanimated";
+import { StyleSheet } from "react-native";
+import { createDrawerNavigator } from '@react-navigation/drawer';
+import CoursesTabNavigator from './screens/CoursesTabNavigator';
+import ProfileScreen from './screens/ProfileScreen';
 
-import { createNativeStackNavigator } from "@react-navigation/native-stack";
-import PostListScreen from "./screens/PostListScreen";
-import PostDetailScreen from "./screens/PostDetailScreen";
-
-export type RootStackParamList = {
-  PostList: undefined;
-  PostDetail: { postId: string; title: string; content: string };
+export type DrawerParamList = {
+  Courses: undefined;
+  Profile: undefined;
 };
 
-export default function RootLayout() {
-  const Stack = createNativeStackNavigator<RootStackParamList>();
+const Drawer = createDrawerNavigator<DrawerParamList>();
 
-  return <>{/* Your code here for the stack navigator */}</>;
+export default function RootLayout() {
+  return (
+    <>
+      <Drawer.Navigator initialRouteName="Courses">
+        <Drawer.Screen name="Courses" component={CoursesTabNavigator} />
+        <Drawer.Screen name="Profile" component={ProfileScreen} />
+      </Drawer.Navigator>
+    </>
+  );
 }
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: '#ffffffff',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  title: {
+    fontSize: 26,
+    fontWeight: '700',
+    color: '#0D47A1',
+    marginBottom: 10,
+  },
+  subtitle: {
+    fontSize: 16,
+    color: '#1565C0',
+  },
+});
